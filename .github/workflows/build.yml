@@ -1,0 +1,19 @@
+name: Build CFIT web
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: mymindstorm/setup-emsdk@v14
+      - run: gh release download v1 -R ${{ github.repository }} -p CFIT_v1_web.zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: unzip -q CFIT_v1_web.zip
+      - run: emcmake cmake -S CFIT -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CFIT_itch
+          path: build/site
