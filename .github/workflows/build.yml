@@ -11,6 +11,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - run: unzip -q CFIT_v1_web.zip
+      - run: sed -i 's/,_ma_device__on_notification_unlocked//' CFIT/CMakeLists.txt
       - run: emcmake cmake -S CFIT -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build
       - uses: actions/upload-artifact@v4
